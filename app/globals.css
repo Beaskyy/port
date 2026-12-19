@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #080909;
+  --bg-elevated: #101211;
+  --bg-surface: #161917;
+  --ink-primary: #f2f0e8;
+  --ink-secondary: #9ca098;
+  --ink-muted: #6b7068;
+  --accent: #c8ff3d;
+  --accent-dim: rgba(200, 255, 61, 0.12);
+  --border-subtle: rgba(242, 240, 232, 0.09);
+  --border-strong: rgba(242, 240, 232, 0.18);
+  --border-accent: rgba(200, 255, 61, 0.42);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-primary);
+  --color-surface: var(--bg-elevated);
+  --color-surface-elevated: var(--bg-surface);
+  --color-foreground: var(--ink-primary);
+  --color-muted: var(--ink-secondary);
+  --color-subtle: var(--ink-muted);
+  --color-accent: var(--accent);
+  --font-display: var(--font-syne), system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--ink-primary);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--ink-primary);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #080909;
+}
+
+/* Subtle editorial architectural grid backdrop */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(242, 240, 232, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 240, 232, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle micro-noise texture without external network requests */
+.bg-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Crisp accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Hide default scrollbar on horizontal code/chip strips if any */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
